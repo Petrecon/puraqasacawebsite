@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Arial", sans-serif; /* TODO: [cambiar por tipografía display definitiva, ej. via next/font] */
+  --font-body: "Arial", sans-serif; /* TODO: [cambiar por tipografía body definitiva] */
+}
+
+body {
+  @apply bg-brand-white text-brand-black font-body;
+}
+
+h1, h2, h3 {
+  @apply font-display uppercase tracking-widest2;
+}

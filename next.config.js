@@ -1,0 +1,14 @@
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        // TODO: reemplazar por tu dominio real de Supabase Storage, ej: xxxxx.supabase.co
+        hostname: "**.supabase.co",
+      },
+    ],
+  },
+};
+
+module.exports = nextConfig;
