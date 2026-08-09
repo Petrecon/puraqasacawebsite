@@ -1,4 +1,5 @@
-import Link from "next/link";
+import CategoryTile from "@/components/catalogo/CategoryTile";
+import { IMG_VERSIONES, DEFAULT_BG } from "@/lib/catalogoImagenes";
 
 const VERSIONES = [
   { slug: "fan", nombre: "Versión Fan" },
@@ -14,16 +15,12 @@ export default function CatalogoPage() {
       <h1 className="text-3xl mb-10">Catálogo</h1>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {VERSIONES.map((v) => (
-          <Link
+          <CategoryTile
             key={v.slug}
             href={`/catalogo/${v.slug}`}
-            className="group border border-brand-gray p-10 flex items-center justify-center text-center hover:border-brand-lime transition-colors aspect-square"
-          >
-            {/* TODO: [acá poner imagen representativa de la versión] */}
-            <span className="font-display uppercase tracking-widest2 group-hover:text-brand-limeDark">
-              {v.nombre}
-            </span>
-          </Link>
+            label={v.nombre}
+            imageSrc={IMG_VERSIONES[v.slug] ?? DEFAULT_BG}
+          />
         ))}
       </div>
     </section>

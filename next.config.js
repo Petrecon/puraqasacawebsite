@@ -7,6 +7,11 @@ const nextConfig = {
         // TODO: reemplazar por tu dominio real de Supabase Storage, ej: xxxxx.supabase.co
         hostname: "**.supabase.co",
       },
+      {
+        protocol: "https",
+        // Imágenes linkeadas directo desde Yupoo (proveedor)
+        hostname: "photo.yupoo.com",
+      },
     ],
   },
 };

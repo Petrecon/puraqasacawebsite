@@ -1,6 +1,8 @@
 import { buscarProductos } from "@/lib/supabase/queries";
 import ProductCard from "@/components/catalogo/ProductCard";
 
+export const revalidate = 0;
+
 export default async function BuscarPage({
   searchParams,
 }: {
@@ -14,7 +16,7 @@ export default async function BuscarPage({
       <h1 className="text-2xl mb-10">Resultados para &quot;{q}&quot;</h1>
 
       {productos.length === 0 && (
-        <p className="text-brand-grayDark">No se encontraron productos.</p>
+        <p className="text-brand-grayDark dark:text-neutral-400">No se encontraron productos.</p>
       )}
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6">

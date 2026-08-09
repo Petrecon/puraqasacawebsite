@@ -8,7 +8,7 @@
 }
 
 body {
-  @apply bg-brand-white text-brand-black font-body;
+  @apply font-body;
 }
 
 h1, h2, h3 {

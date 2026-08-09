@@ -1,6 +1,8 @@
 import { getProductosNuevaTemporada } from "@/lib/supabase/queries";
 import ProductCard from "@/components/catalogo/ProductCard";
 
+export const revalidate = 0;
+
 export default async function NuevaTemporadaPage() {
   const productos = await getProductosNuevaTemporada();
 
@@ -9,7 +11,7 @@ export default async function NuevaTemporadaPage() {
       <h1 className="text-2xl mb-10">Nueva Temporada 26/27</h1>
 
       {productos.length === 0 && (
-        <p className="text-brand-grayDark">
+        <p className="text-brand-grayDark dark:text-neutral-400">
           Todavía no hay productos marcados como temporada actual.
           {/* TODO: en Supabase, tabla "productos", tildar es_temporada_actual = true */}
         </p>

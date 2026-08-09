@@ -21,7 +21,7 @@ export default function TallaSelector({
             disabled={!v.disponible}
             onClick={() => onSelect(v.tallas.nombre)}
             className={`px-4 py-2 border text-sm transition-colors
-              ${talleSeleccionado === v.tallas.nombre ? "border-brand-lime bg-brand-lime" : "border-brand-gray"}
+              ${talleSeleccionado === v.tallas.nombre ? "border-brand-lime bg-brand-lime text-brand-black" : "border-brand-gray dark:border-neutral-700"}
               ${!v.disponible ? "opacity-30 cursor-not-allowed line-through" : "hover:border-brand-lime"}
             `}
           >

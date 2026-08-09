@@ -104,3 +104,13 @@ export async function getVariantesByProductoId(productoId: string) {
   if (error) throw error;
   return data as (ProductoVariante & { tallas: Talla })[];
 }
+
+export async function getImagenesByProductoId(productoId: string) {
+  const { data, error } = await supabase
+    .from("producto_imagenes")
+    .select("*")
+    .eq("producto_id", productoId)
+    .order("orden");
+  if (error) throw error;
+  return data as ProductoImagen[];
+}
