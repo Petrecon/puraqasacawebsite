@@ -35,12 +35,12 @@ export default function CarritoPage() {
     <section className="max-w-3xl mx-auto px-6 py-16">
       <h1 className="text-2xl mb-10">Carrito</h1>
 
-      <div className="divide-y divide-brand-gray border-t border-b border-brand-gray">
+      <div className="divide-y divide-brand-gray dark:divide-neutral-700 border-t border-b border-brand-gray dark:border-neutral-700">
         {items.map((it, i) => (
           <div key={i} className="py-4 flex items-center justify-between gap-4">
             <div>
               <p className="text-sm">{it.equipo}{it.temporada ? ` (${it.temporada})` : ""}</p>
-              <p className="text-xs text-brand-grayDark">
+              <p className="text-xs text-brand-grayDark dark:text-neutral-400">
                 {it.categoriaNombre} · Talle {it.talle} · {it.dorsalTexto ? `Dorsal: ${it.dorsalTexto}` : "Sin dorsal"}
               </p>
             </div>
@@ -50,12 +50,12 @@ export default function CarritoPage() {
                 min={1}
                 value={it.cantidad}
                 onChange={(e) => updateCantidad(i, Number(e.target.value))}
-                className="w-14 border border-brand-gray px-2 py-1 text-sm text-center"
+                className="w-14 border border-brand-gray dark:border-neutral-700 dark:bg-neutral-800 dark:text-white px-2 py-1 text-sm text-center"
               />
               <span className="text-sm w-20 text-right">
                 ${(it.precio * it.cantidad).toLocaleString("es-AR")}
               </span>
-              <button onClick={() => removeItem(i)} className="text-xs text-brand-grayDark hover:text-brand-black">
+              <button onClick={() => removeItem(i)} className="text-xs text-brand-grayDark dark:text-neutral-400 hover:text-brand-black dark:hover:text-white">
                 Quitar
               </button>
             </div>
@@ -64,7 +64,7 @@ export default function CarritoPage() {
       </div>
 
       <div className="flex justify-between items-center mt-6">
-        <button onClick={clear} className="text-xs text-brand-grayDark hover:text-brand-black">
+        <button onClick={clear} className="text-xs text-brand-grayDark dark:text-neutral-400 hover:text-brand-black dark:hover:text-white">
           Vaciar carrito
         </button>
         <p className="text-lg">Total: ${total.toLocaleString("es-AR")}</p>
@@ -72,7 +72,7 @@ export default function CarritoPage() {
 
       <button
         onClick={handleEncargar}
-        className="w-full mt-6 font-display uppercase tracking-widest2 text-sm px-6 py-4 bg-brand-black text-brand-white hover:bg-brand-lime hover:text-brand-black transition-colors"
+        className="w-full mt-6 font-display uppercase tracking-widest2 text-sm px-6 py-4 bg-brand-black text-brand-white dark:bg-white dark:text-brand-black hover:bg-brand-lime hover:text-brand-black transition-colors"
       >
         Encargar todo por WhatsApp
       </button>

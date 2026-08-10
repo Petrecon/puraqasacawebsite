@@ -13,7 +13,7 @@ export default function TablaTalles({ version }: { version: string }) {
   const src = TABLAS[version] ?? TABLAS.fan;
 
   return (
-    <div className="mt-10 border-t border-brand-gray pt-6">
+    <div className="mt-10 border-t border-brand-gray dark:border-neutral-700 pt-6">
       <h3 className="text-sm mb-4">Tabla de talles</h3>
       <div className="relative w-full max-w-md aspect-[4/3]">
         <Image src={src} alt={`Tabla de talles ${version}`} fill className="object-contain" />

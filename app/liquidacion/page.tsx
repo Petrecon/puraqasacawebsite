@@ -1,6 +1,8 @@
 import { getProductosLiquidacion } from "@/lib/supabase/queries";
 import ProductCard from "@/components/catalogo/ProductCard";
 
+export const revalidate = 0;
+
 export default async function LiquidacionPage() {
   const productos = await getProductosLiquidacion();
 
@@ -9,7 +11,7 @@ export default async function LiquidacionPage() {
       <h1 className="text-2xl mb-10">Liquidación</h1>
 
       {productos.length === 0 && (
-        <p className="text-brand-grayDark">
+        <p className="text-brand-grayDark dark:text-neutral-400">
           Todavía no hay productos en liquidación.
           {/* TODO: en Supabase, tabla "productos", tildar en_liquidacion = true y ajustar precio_override */}
         </p>

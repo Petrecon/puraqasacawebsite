@@ -40,7 +40,7 @@ export default function WhatsAppOrderButton({
     <button
       onClick={handleClick}
       disabled={disabled}
-      className="w-full font-display uppercase tracking-widest2 text-sm px-6 py-4 bg-brand-black text-brand-white hover:bg-brand-lime hover:text-brand-black transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+      className="w-full font-display uppercase tracking-widest2 text-sm px-6 py-4 bg-brand-black text-brand-white dark:bg-white dark:text-brand-black hover:bg-brand-lime hover:text-brand-black transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
     >
       Encargar por WhatsApp
     </button>

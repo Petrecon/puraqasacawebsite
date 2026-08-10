@@ -56,3 +56,10 @@ export type ProductoVariante = {
   stock: number;
   disponible: boolean;
 };
+
+export type ProductoImagen = {
+  id: string;
+  producto_id: string;
+  url: string;
+  orden: number;
+};

@@ -1,5 +1,7 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import BackButton from "@/components/ui/BackButton";
+import CategoryTile from "@/components/catalogo/CategoryTile";
+import { IMG_TIPOS, DEFAULT_BG } from "@/lib/catalogoImagenes";
 
 const VERSIONES_VALIDAS = ["fan", "jugador", "retro"];
 const TIPOS = [
@@ -12,18 +14,17 @@ export default function VersionPage({ params }: { params: { version: string } })
 
   return (
     <section className="max-w-6xl mx-auto px-6 py-16">
+      <BackButton />
       <h1 className="text-3xl mb-10 capitalize">{params.version}</h1>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {TIPOS.map((t) => (
-          <Link
+          <CategoryTile
             key={t.slug}
             href={`/catalogo/${params.version}/${t.slug}`}
-            className="group border border-brand-gray p-10 flex items-center justify-center text-center hover:border-brand-lime transition-colors aspect-video"
-          >
-            <span className="font-display uppercase tracking-widest2 group-hover:text-brand-limeDark">
-              {t.nombre}
-            </span>
-          </Link>
+            label={t.nombre}
+            imageSrc={IMG_TIPOS[t.slug] ?? DEFAULT_BG}
+            aspect="aspect-video"
+          />
         ))}
       </div>
     </section>

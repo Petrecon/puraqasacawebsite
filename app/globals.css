@@ -8,9 +8,16 @@
 }
 
 body {
-  @apply bg-brand-white text-brand-black font-body;
+  @apply font-body;
 }
 
 h1, h2, h3 {
   @apply font-display uppercase tracking-widest2;
+}
+
+@font-face {
+  font-family: 'Adineue Pro';
+  src: url('/fonts/adineue PRO Bold.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
 }

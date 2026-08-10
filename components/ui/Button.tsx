@@ -22,8 +22,8 @@ export default function Button({
     "inline-block text-center font-display uppercase tracking-widest2 text-sm px-6 py-3 transition-colors";
   const styles =
     variant === "primary"
-      ? "bg-brand-black text-brand-white hover:bg-brand-lime hover:text-brand-black"
-      : "border border-brand-black hover:bg-brand-lime hover:border-brand-lime";
+      ? "bg-brand-black text-brand-white dark:bg-white dark:text-brand-black hover:bg-brand-lime hover:text-brand-black"
+      : "border border-brand-black dark:border-white dark:text-white hover:bg-brand-lime hover:text-brand-black hover:border-brand-lime";
 
   const classes = `${base} ${styles} ${className}`;
 
